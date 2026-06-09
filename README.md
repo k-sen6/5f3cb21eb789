@@ -31,7 +31,7 @@
 
 | Atributo | Valor |
 |---|---|
-| **Nombre** | Duplicador Windows / ConfuserEx USB Worm |
+| **Nombre** | Trojan.MSIL/Dnoper / ConfuserEx USB Worm |
 | **Clasificacion** | Trojan.Win32.Duplicador |
 | **SHA256** | `5f3cb21eb789ea23f470556c733a1dc2e47999daaf33339921db980e4942fa39` |
 | **GUID** | `87b43f01-0b5e-49b6-8de4-7563e84fd71e` |
