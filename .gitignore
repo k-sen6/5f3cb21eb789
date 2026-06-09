@@ -1,0 +1,26 @@
+# Logs
+*.log
+*_log.txt
+
+# Quarantine
+quarantine/
+restored/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.spec
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PyInstaller
+USB-KILLER.exe
+
+# Temp
+*.tmp

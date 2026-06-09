@@ -1,0 +1,87 @@
+{
+  "_metadata": {
+    "name": "USB-KILLER Signatures",
+    "version": "3.0",
+    "description": "Detection patterns for Duplicador Windows / ConfuserEx malware",
+    "author": "k-sen6",
+    "last_updated": "2026-06-09"
+  },
+  "malware_profile": {
+    "name": "Duplicador Windows (ConfuserEx-packed USB Worm)",
+    "aliases": ["Windows Duplicator", "ConfuserEx USB Worm", "Trojan.Win32.Duplicador"],
+    "sha256": "5f3cb21eb789ea23f470556c733a1dc2e47999daaf33339921db980e4942fa39",
+    "guid": "87b43f01-0b5e-49b6-8de4-7563e84fd71e",
+    "internal_name": "Windows Explorer.exe",
+    "product_name": "Windows Explorer",
+    "description": "Windows File Management Optimizer",
+    "company": "Microsoft Corporation",
+    "obfuscator": "ConfuserEx v1.0.0",
+    "resource_name": "koi",
+    "resource_rva": 131076,
+    "target_framework": "net45",
+    "section_text_size": 344292,
+    "section_count": 3,
+    "payload_offset": 123908,
+    "payload_compression": "LZMA",
+    "file_size": 373248,
+    "timestamp": "1969-12-31 19:00:00 (stripped)"
+  },
+  "unhide_files_bat": {
+    "sha256": "e48dec83f6b58af0e24e9a719b52f6b24748f35dc66bf6c4aad75eea6c9b16bc",
+    "file_size": 423248,
+    "real_script_size": 5600,
+    "command": "attrib * -h -s /d",
+    "purpose": "Unhides folders hidden by the virus, shows fake success message",
+    "obfuscation": "execute_binary{random} noise strings, timestamp check, color changes"
+  },
+  "replication_behavior": {
+    "mechanism": "Copies itself into every subfolder as [folder_name].exe",
+    "additional_files": ["Unhide Files.bat"],
+    "hidden_attributes": "Sets folder attributes to HIDDEN + SYSTEM",
+    "target": "Removable drives (USB, external HDD)",
+    "detection_count_real": 279,
+    "bat_count_real": 279,
+    "drive_tested": "2TB external HDD",
+    "scan_time_seconds": 14.3
+  },
+  "known_malware": [
+    {
+      "sha256": "5f3cb21eb789ea23f470556c733a1dc2e47999daaf33339921db980e4942fa39",
+      "file_size": 373248
+    }
+  ],
+  "malicious_strings": [
+    "Windows File Management Optimizer",
+    "Windows Explorer.exe",
+    "ConfuserEx v1.0.0",
+    "ConfusedByAttribute",
+    "!Windows File Management Optimizer",
+    "execute_binary{",
+    "koi"
+  ],
+  "malicious_guids": [
+    "87b43f01-0b5e-49b6-8de4-7563e84fd71e"
+  ],
+  "suspicious_sizes": {
+    "exact": 373248,
+    "range_min": 300000,
+    "range_max": 600000,
+    "bat_size": 423248
+  },
+  "suspicious_filenames": [
+    "virus.exe", "Windows Explorer.exe", "USB.exe",
+    "svchost.exe", "explorer.exe", "rundll32.exe"
+  ],
+  "bad_bat_names": [
+    "Unhide Files.bat", "Unhide.bat", "unhide.bat"
+  ],
+  "suspicious_extensions": [
+    ".exe", ".scr", ".pif", ".bat", ".vbs", ".ps1", ".jar", ".lnk", ".inf"
+  ],
+  "skip_directories": [
+    "$RECYCLE.BIN", "System Volume Information", "$Recycle.Bin", "Recovery"
+  ],
+  "vaccine_marker": ".usb_killer_vaccine",
+  "autorun_marker": "autorun.inf",
+  "quarantine_dir": "quarantine"
+}
